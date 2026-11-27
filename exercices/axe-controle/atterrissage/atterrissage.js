@@ -53,13 +53,11 @@ export function landingDuration(startAltitude) {
 
 /**
  * Indique si le drone atterrit avant l'épuisement de sa batterie.
+ *
+ * @param {Number} startAltitude altitude de départ d'où descend le drone
+ * @param {Number} battery batterie du drone
+ * @returns {boolean} retourne true si le nombre de secondes avant d'être au sol est plus petit ou égal à la batterie (true = atteri, false = pas atteri)
  */
-// ERREUR A CORRIGER
 export function hasGracefullyLanded(startAltitude, battery) {
-  let isLanding = landingDuration(startAltitude);
-  while (battery > 0 && startAltitude > 0) {
-    startAltitude = nextAltitude(startAltitude, randomWind());
-    battery--;
-  }
-  return isLanding <= battery ? true : false;
+  return landingDuration(startAltitude) <= battery;
 }
