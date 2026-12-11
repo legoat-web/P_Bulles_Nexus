@@ -1,20 +1,51 @@
 // @ts-check
 
 // TODO : importer calculateOutput depuis ../catalyseur/catalyseur.js
-
+import { calculateOutput } from "../catalyseur/catalyseur.js";
 /**
  * Crée un réservoir vide.
+ *
+ * @param {string} name
+ * @param {Number} capacity
+ * @returns {object}
  */
 export function createReservoir(name, capacity) {
-  // TODO
+  return {
+    name: name,
+    capacity: capacity,
+    level: 0,
+    history: [],
+  };
 }
 
 /**
  * Remplit un réservoir sans dépasser sa capacité.
  * Le réservoir reçu est modifié.
  */
+/**
+ *
+ * @param {*} reservoir
+ * @param {*} amount
+ * @returns {Number}
+ */
 export function fillReservoir(reservoir, amount) {
-  // TODO
+  if (amount <= 0) {
+    throw new Error("Quantité invalide");
+  }
+
+  let result;
+  if (amount < reservoir.capacity - reservoir.level) {
+    result = amount;
+  } else {
+    result = reservoir.capacity - reservoir.level;
+  }
+
+  if (result > 0) {
+    reservoir.level += result;
+    reservoir.history.push(result);
+  }
+
+  return result;
 }
 
 /**
@@ -22,7 +53,24 @@ export function fillReservoir(reservoir, amount) {
  * Le réservoir reçu est modifié.
  */
 export function drainReservoir(reservoir, amount) {
-  // TODO
+  if (amount <= 0) {
+    throw new Error("Quantité invalide");
+  }
+
+  let result;
+
+  if (amount < reservoir.level) {
+    result = amount;
+  } else {
+    result = reservoir.level;
+  }
+
+  if (result > 0) {
+    reservoir.level -= result;
+    reservoir.history.push(-result);
+  }
+
+  return result;
 }
 
 /**
@@ -30,7 +78,17 @@ export function drainReservoir(reservoir, amount) {
  * Les réservoirs reçus sont modifiés.
  */
 export function applyLeak(reservoirs, loss) {
-  // TODO
+  // réservoirs contient plusieurs réservoirs
+  // si il descend sous 0, il vaut 0
+  // la perte réelle est enregistrée dans history seuelement si elle est supérieure à 0.
+
+  // A COMPRENDRE LE PROBLEME
+  for (const x of reservoirs) {
+    calculateOutput(x.level, loss);
+    if (x.level < 0) x.level === 0;
+
+    x.history.push(-x.level);
+  }
 }
 
 /**
