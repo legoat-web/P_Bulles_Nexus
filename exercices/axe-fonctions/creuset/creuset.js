@@ -4,7 +4,6 @@
 import {
   sumFragments,
   averageFragments,
-  countFragments,
 } from "../fragments-energie/fragments.js";
 /**
  * Crée une formule à partir d'un nom et d'un nombre variable d'ingrédients.

@@ -3,9 +3,7 @@
 /**
  * Ajoute un artefact à l'inventaire.
  */
-export function addArtifact(inventory, artifact) {
-  // TODO
-}
+export function addArtifact(inventory, artifact) {}
 
 /**
  * Retire le dernier artefact de l'inventaire.
