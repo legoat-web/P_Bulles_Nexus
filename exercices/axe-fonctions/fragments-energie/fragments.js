@@ -8,7 +8,7 @@
  */
 export function sumFragments(...fragments) {
   let sum = 0;
-  for (let x of fragments) {
+  for (const x of fragments) {
     sum += x;
   }
   return sum;
