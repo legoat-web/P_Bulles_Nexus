@@ -8,7 +8,7 @@ export function createArtifact(id, name, power) {
     id: id,
     name: name,
     power: power,
-  }
+  };
   return player;
 }
 
@@ -26,8 +26,8 @@ export function artifactLabel(artifact) {
 export function upgradeArtifact(artifact, bonus) {
   const artifact2 = {
     ...artifact,
-    power : artifact.power + bonus,
-  }
+    power: artifact.power + bonus,
+  };
   return artifact2;
 }
 
@@ -36,9 +36,9 @@ export function upgradeArtifact(artifact, bonus) {
  */
 export function archiveArtifact(artifact) {
   let archiveArtifact = {
-    archived : true,
+    archived: true,
     ...artifact,
-  }
+  };
   return archiveArtifact;
 }
 

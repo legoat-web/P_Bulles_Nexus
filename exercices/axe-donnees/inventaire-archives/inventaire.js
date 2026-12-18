@@ -27,7 +27,7 @@ export function replaceArtifact(inventory, index, artifact) {
  * Recherche un artefact par son nom.
  */
 export function findArtifact(inventory, name) {
-  return inventory.find(e => e === name);
+  return inventory.find((e) => e === name);
 }
 
 /**
