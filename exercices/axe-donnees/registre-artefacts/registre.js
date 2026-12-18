@@ -1,27 +1,53 @@
 // @ts-check
 
-// TODO : importer createArtifact et artifactLabel depuis ../fiches-artefacts/artefacts.js
-// TODO : importer isArchiveCode et normalizeArtifactName depuis ../inventaire-archives/inventaire.js
-
+import {
+  createArtifact,
+  artifactLabel,
+  fromJson,
+} from "../fiches-artefacts/artefacts.js";
+import {
+  isArchiveCode,
+  normalizeArtifactName,
+} from "../inventaire-archives/inventaire.js";
 /**
  * Transforme une ligne du registre en fiche d'artefact.
  */
 export function parseEntry(line) {
-  // TODO
+  // words[0] = "ARC-12" (id), words[1] = nom, words[2] = pouvoir
+
+  let words = line.split(";").map((x) => x.trim());
+  let id = words[0]; // "ARC-12"
+  let idWithoutText = id.replace("ARC-", ""); // 12
+  let name = words[1];
+  let power = words[2];
+
+  if (!isArchiveCode(id)) {
+    throw new Error(`Code invalide : ${id}`);
+  } else if (isNaN(power)) {
+    throw new Error(`Puissance invalide : ${name}`);
+  }
+
+  return createArtifact(Number(idWithoutText), name, Number(power));
 }
 
 /**
  * Construit le registre à partir d'un texte de plusieurs lignes.
  */
 export function buildRegistry(text) {
-  // TODO
+  let trimText = text.split("\n").filter((x) => x.trim() !== "");
+  let lines = [];
+  for (let line of trimText) {
+    lines.push(parseEntry(line));
+  }
+  return lines;
 }
 
 /**
  * Sélectionne et trie les artefacts les plus puissants, sans modifier le registre.
  */
 export function strongestArtifacts(registry, minPower = 0) {
-  // TODO
+  let filterRegistry = registry.filter((x) => x >= minPower);
+  return filterRegistry.sort((a, b) => b - a);
 }
 
 /**
